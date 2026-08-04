@@ -940,6 +940,64 @@ body::after {
   letter-spacing: 0.5px;
 }
 
+/* ─── MOBILE FULLSCREEN VIDEO ────────────────────────────────
+   On phone-sized screens, tapping a Drive video skips the modal
+   entirely and opens this instead: an edge-to-edge fullscreen
+   view (like YouTube's mobile player), so Drive gets a properly
+   sized frame and renders its normal player chrome instead of
+   the squished/compact controls it shows in a small box. */
+.mobile-video-fs {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 2000;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.mobile-video-fs.open { opacity: 1; pointer-events: all; }
+
+.mfs-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.mfs-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.mfs-close {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  right: calc(env(safe-area-inset-right, 0px) + 14px);
+  z-index: 2001;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background var(--transition), border-color var(--transition);
+}
+.mfs-close:hover,
+.mfs-close:active {
+  background: rgba(0,0,0,0.75);
+  border-color: rgba(255,255,255,0.32);
+}
+.mfs-close svg { width: 16px; height: 16px; }
+
 /* ─── SECTION HEADER (Dashboard) ─────────────────────────── */
 .section-header {
   margin-bottom: 28px;
